@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TextTidy by SWC</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="bg-animated"></div>
+
+  <header class="app-header">
+    <h1><span class="glow">TextTidy</span> by SWC</h1>
+    <p class="tagline">Clean, transform, and build links with a single click</p>
+  </header>
+
+  <main class="container">
+    <section class="panel input-panel glass">
+      <div class="panel-head">
+        <h2>Input</h2>
+        <div class="actions">
+          <button id="pasteBtn" class="btn">Paste</button>
+          <button id="clearBtn" class="btn btn-ghost">Clear</button>
+        </div>
+      </div>
+      <textarea id="input" placeholder="Paste or type your text here..."></textarea>
+      <div class="tiny-row">
+        <label class="switch">
+          <input type="checkbox" id="liveMode" />
+          <span class="slider"></span>
+        </label>
+        <span>Live mode</span>
+      </div>
+    </section>
+
+    <section class="panel transform-panel glass">
+      <div class="panel-head">
+        <h2>Transform</h2>
+        <div class="actions">
+          <button id="runBtn" class="btn primary">Run</button>
+          <button id="copyOutBtn" class="btn">Copy result</button>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div>
+          <h3>Text cleanup</h3>
+          <div class="controls">
+            <label><input type="checkbox" class="op" value="trim"> Trim ends</label>
+            <label><input type="checkbox" class="op" value="normaliseSpaces" checked> Normalise spaces</label>
+            <label><input type="checkbox" class="op" value="straightQuotes" checked> Straight quotes</label>
+            <label><input type="checkbox" class="op" value="removeBlankLines"> Remove blank lines</label>
+            <label><input type="checkbox" class="op" value="dedupeLines"> Remove duplicate lines</label>
+          </div>
+
+          <h3>Case</h3>
+          <div class="controls">
+            <label><input type="radio" name="case" class="op" value="none" checked> Leave as is</label>
+            <label><input type="radio" name="case" class="op" value="lower"> lower case</label>
+            <label><input type="radio" name="case" class="op" value="upper"> UPPER CASE</label>
+            <label><input type="radio" name="case" class="op" value="title"> Title Case</label>
+            <label><input type="radio" name="case" class="op" value="sentence"> Sentence case</label>
+          </div>
+
+          <h3>Lines</h3>
+          <div class="controls">
+            <label><input type="checkbox" class="op" value="removeEmojis"> Remove emoji</label>
+            <label><input type="checkbox" class="op" value="sortLines"> Sort lines</label>
+            <label><input type="checkbox" class="op" value="uniqueWords"> Unique words</label>
+          </div>
+        </div>
+
+        <div>
+          <h3>Output</h3>
+          <textarea id="output" placeholder="Your result will appear here..."></textarea>
+
+          <div class="stats">
+            <div><span id="charCount">0</span><small>characters</small></div>
+            <div><span id="wordCount">0</span><small>words</small></div>
+            <div><span id="lineCount">0</span><small>lines</small></div>
+          </div>
+
+          <div class="extractors">
+            <button id="extractEmailsBtn" class="btn btn-ghost">Extract emails</button>
+            <button id="extractUrlsBtn" class="btn btn-ghost">Extract links</button>
+            <button id="swapBtn" class="btn btn-ghost">Swap input and output</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel glass">
+      <div class="panel-head">
+        <h2>UTM Builder</h2>
+        <div class="actions">
+          <button id="buildUtmBtn" class="btn">Build</button>
+          <button id="copyUtmBtn" class="btn">Copy URL</button>
+        </div>
+      </div>
+      <div class="grid two">
+        <div class="controls">
+          <label>Base URL
+            <input id="utmBase" type="url" placeholder="https://example.com/landing"/>
+          </label>
+          <label>Source
+            <input id="utmSource" placeholder="newsletter"/>
+          </label>
+          <label>Medium
+            <input id="utmMedium" placeholder="email"/>
+          </label>
+          <label>Campaign
+            <input id="utmCampaign" placeholder="spring_sale"/>
+          </label>
+          <label>Term
+            <input id="utmTerm" placeholder="shoes"/>
+          </label>
+          <label>Content
+            <input id="utmContent" placeholder="hero_banner"/>
+          </label>
+        </div>
+        <div>
+          <textarea id="utmResult" placeholder="Your URL with UTM parameters will appear here..."></textarea>
+          <div class="tiny-row">
+            <label><input type="checkbox" id="useFragment"/> Use fragment format</label>
+            <span class="hint">Switch between query and fragment styles</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Made with care. Keyboard: Ctrl or Cmd Enter to run, Ctrl or Cmd C on output to copy.</p>
+      <a href="https://github.com/" target="_blank" rel="noopener">Push to GitHub</a>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
