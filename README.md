@@ -18,3 +18,7 @@ Just open `index.html` in any modern browser.
 ## Deploy
 
 Push the files to a GitHub repository and enable GitHub Pages for instant hosting.
+
+## Tool update
+
+Save cleaned text as a UTF-8 file, preserving line breaks.

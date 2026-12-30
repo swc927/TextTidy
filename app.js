@@ -242,3 +242,17 @@
   countStats(output.value);
 
 })();
+// Save as TXT
+;(() => {
+  const field = id => document.getElementById(id);
+  const control = field('toolExtra');
+  control.addEventListener('click', () => {
+    const value = field('output').value;
+    if (!value.trim()) return field('output').focus();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([value], {type: 'text/plain;charset=utf-8'}));
+    a.download = 'cleaned.txt';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  });
+})();
